@@ -44,19 +44,21 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
 body{
-  font-family:"Microsoft YaHei","微软雅黑",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-family:"Microsoft YaHei","微软雅黑",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
   background:var(--bg-dark);
   color:var(--gray-900);
   font-size:14px;
   line-height:1.6;
   overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  box-sizing:border-box;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
 input,textarea,select{font-family:inherit;font-size:16px;}
 svg{display:block;}
 
 /* ============ 主布局 ============ */
-.app{display:flex;height:100vh;height:100dvh;}
+.app{display:flex;height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));}
 
 /* ============ 侧边栏 ============ */
 .sidebar{
@@ -86,6 +88,8 @@ svg{display:block;}
   min-height:64px;
   position:relative;
   z-index:1;
+  padding-top:calc(16px + env(safe-area-inset-top));
+  min-height:calc(64px + env(safe-area-inset-top));
 }
 .logo-dog{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(236,72,153,.3));}
 .sidebar-title{
@@ -154,8 +158,13 @@ svg{display:block;}
 
 /* 一级模块标题加装饰 */
 .nav-group-title{
-  display:flex !important;align-items:center;gap:6px;
+  display:flex !important;align-items:center;gap:4px;
 }
+.nav-emoji{
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+}
+.nav-group-title .nav-emoji{margin-right:2px;}
 .nav-group-title::after{
   content:"";flex:1;height:1px;
   background:linear-gradient(90deg,rgba(236,72,153,.2),transparent);
@@ -213,11 +222,12 @@ svg{display:block;}
 .topbar{
   display:flex;align-items:center;
   padding:12px 20px;
+  padding-top:calc(12px + env(safe-area-inset-top));
+  min-height:calc(56px + env(safe-area-inset-top));
   background:rgba(38,38,38,.6);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(236,72,153,.12);
   gap:12px;
-  min-height:56px;
   flex-shrink:0;
   position:relative;z-index:1;
 }
@@ -638,16 +648,18 @@ svg{display:block;}
     width:var(--sidebar-w);
     transform:translateX(-100%);
     transition:transform .25s ease;
+    padding-top:env(safe-area-inset-top);
   }
   .sidebar.mobile-open{transform:translateX(0);}
   .sidebar.collapsed{width:var(--sidebar-w);}
+  .sidebar-head{padding-top:calc(16px + env(safe-area-inset-top));min-height:calc(64px + env(safe-area-inset-top));}
   .menu-toggle{display:flex !important;}
   .content-scroll{padding:14px;}
-  .topbar{padding:10px 14px;}
+  .topbar{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));min-height:calc(56px + env(safe-area-inset-top));}
   .topbar-title{font-size:16px;}
   .sport-grid{grid-template-columns:repeat(3,1fr);}
   .period-phase-grid{grid-template-columns:repeat(2,1fr);}
-  .pet-container{bottom:12px;right:12px;}
+  .pet-container{bottom:calc(12px + env(safe-area-inset-bottom));right:12px;}
   .pet-svg{width:52px;height:52px;}
   .topbar-actions .btn-text{display:none;}
   .topbar-actions .btn{padding:8px 10px;}
@@ -732,6 +744,8 @@ svg{display:block;}
       <ellipse cx="12" cy="32" rx="3.5" ry="5"/>
       <ellipse cx="48" cy="32" rx="3.5" ry="5"/>
     </svg>
+    <!-- 漂浮可爱装饰 -->
+    <div style="position:absolute;bottom:8px;left:8px;font-size:13px;opacity:.12;pointer-events:none;z-index:0;">🌸 🐾 💕</div>
     <details class="module-settings">
       <summary>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -901,34 +915,34 @@ initData();
 
 // ==================== 导航结构 ====================
 const NAV=[
-  {key:'daily',label:'日常',icon:'dog',subs:[
-    {key:'daily_tasks',label:'每日任务'},
-    {key:'daily_mood',label:'心情日历'},
-    {key:'daily_memo',label:'备忘录'}
+  {key:'daily',label:'日常',icon:'dog',emoji:'🐶',subs:[
+    {key:'daily_tasks',label:'每日任务',emoji:'📝'},
+    {key:'daily_mood',label:'心情日历',emoji:'🌈'},
+    {key:'daily_memo',label:'备忘录',emoji:'📒'}
   ]},
-  {key:'english',label:'英语',icon:'book',subs:[
-    {key:'eng_phonetic',label:'音标'},
-    {key:'eng_words',label:'单词'},
-    {key:'eng_listening',label:'听力'},
-    {key:'eng_reading',label:'阅读'},
-    {key:'eng_speaking',label:'口语'}
+  {key:'english',label:'英语',icon:'book',emoji:'📚',subs:[
+    {key:'eng_phonetic',label:'音标',emoji:'🔤'},
+    {key:'eng_words',label:'单词',emoji:'📖'},
+    {key:'eng_listening',label:'听力',emoji:'🎧'},
+    {key:'eng_reading',label:'阅读',emoji:'📰'},
+    {key:'eng_speaking',label:'口语',emoji:'🗣️'}
   ]},
-  {key:'sport',label:'运动',icon:'run',subs:[
-    {key:'sport_main',label:'运动打卡'},
-    {key:'sport_weight',label:'体重记录'}
+  {key:'sport',label:'运动',icon:'run',emoji:'🏃',subs:[
+    {key:'sport_main',label:'运动打卡',emoji:'💪'},
+    {key:'sport_weight',label:'体重记录',emoji:'⚖️'}
   ]},
-  {key:'anniversary',label:'纪念日',icon:'heart',subs:[
-    {key:'anni_main',label:'纪念日倒计时'}
+  {key:'anniversary',label:'纪念日',icon:'heart',emoji:'💝',subs:[
+    {key:'anni_main',label:'纪念日倒计时',emoji:'⏰'}
   ]},
-  {key:'period',label:'例假',icon:'flower',subs:[
-    {key:'period_main',label:'经期管理'}
+  {key:'period',label:'例假',icon:'flower',emoji:'🌸',subs:[
+    {key:'period_main',label:'经期管理',emoji:'🩷'}
   ]},
-  {key:'travel',label:'旅行',icon:'plane',subs:[
-    {key:'travel_map',label:'地图点亮'},
-    {key:'travel_plan',label:'旅行攻略'}
+  {key:'travel',label:'旅行',icon:'plane',emoji:'✈️',subs:[
+    {key:'travel_map',label:'地图点亮',emoji:'🗺️'},
+    {key:'travel_plan',label:'旅行攻略',emoji:'🧳'}
   ]},
-  {key:'ai',label:'AI',icon:'robot',subs:[
-    {key:'ai_main',label:'AI学习'}
+  {key:'ai',label:'AI',icon:'robot',emoji:'🤖',subs:[
+    {key:'ai_main',label:'AI学习',emoji:'💡'}
   ]}
 ];
 
@@ -954,9 +968,9 @@ function renderNav(){
     const modName=moduleNames[mod.key]||mod.label;
     // 一级模块标题
     const group=document.createElement('div');
-    group.style.cssText='padding:10px 14px 4px;font-size:12px;color:rgba(255,255,255,.4);font-weight:600;letter-spacing:1px;';
+    group.style.cssText='padding:14px 14px 6px;font-size:13px;color:var(--pink-soft);font-weight:700;letter-spacing:1px;';
     group.className='nav-group-title';
-    group.textContent=modName;
+    group.innerHTML='<span class="nav-emoji">'+(mod.emoji||'')+'</span>'+modName;
     scroll.appendChild(group);
 
     const subWrap=document.createElement('div');
@@ -965,7 +979,7 @@ function renderNav(){
       const item=document.createElement('div');
       item.className='nav-sub-item';
       if(currentView.main===mod.key&&currentView.sub===sub.key)item.classList.add('active');
-      item.textContent=sub.label;
+      item.innerHTML='<span class="nav-emoji" style="width:22px;">'+(sub.emoji||'')+'</span><span>'+sub.label+'</span>';
       item.onclick=()=>{
         currentView={main:mod.key,sub:sub.key};
         renderNav();renderContent();
@@ -1005,8 +1019,8 @@ function renderContent(){
   const scroll=document.getElementById('contentScroll');
   const mod=NAV.find(n=>n.key===currentView.main);
   const sub=mod?mod.subs.find(s=>s.key===currentView.sub):null;
-  document.getElementById('topbarTitle').textContent=moduleNames[mod.key]||mod.label;
-  document.getElementById('topbarSub').textContent=sub?'· '+sub.label:'';
+  document.getElementById('topbarTitle').textContent=(mod?mod.emoji:'')+' '+(moduleNames[mod.key]||mod.label);
+  document.getElementById('topbarSub').textContent=sub?'· '+sub.emoji+' '+sub.label:'';
 
   let html=renderTodayPanel();
   try{
@@ -1900,11 +1914,11 @@ function copyPrompt(text){
 
 // ==================== 小狗宠物 ====================
 const PET_MSGS={
-  addTask:['又加任务啦！加油汪～','记下来了，我会盯着的哦～'],
-  doneTask:['完成一个！真棒汪～','又一个搞定！','你超棒的！'],
-  allDone:['哇！今天的任务全做完啦！倩倩好厉害！汪汪汪！','全部搞定！你是今天的最强战士！奖励自己休息一下吧～','太厉害了！所有计划都完成啦！我为你骄傲！汪～'],
-  greeting:['汪！欢迎回来～','今天也要加油哦！','嘿，你来啦！'],
-  idle:['我在陪着你哦～','休息一下也不错汪～','喝口水吧！']
+  addTask:['🐶 又加任务啦！加油汪～','📝 记下来了，我会盯着的哦～'],
+  doneTask:['✅ 完成一个！真棒汪～','💪 又一个搞定！','🌟 你超棒的！'],
+  allDone:['🎉 哇！今天的任务全做完啦！倩倩好厉害！汪汪汪！','👑 全部搞定！你是今天的最强战士！奖励自己休息一下吧～','💖 太厉害了！所有计划都完成啦！我为你骄傲！汪～'],
+  greeting:['🐶 汪！欢迎回来～','🌸 今天也要加油哦！','✨ 嘿，你来啦！'],
+  idle:['💕 我在陪着你哦～','☕ 休息一下也不错汪～','💧 喝口水吧！']
 };
 function getPetMsg(type){
   const arr=PET_MSGS[type]||PET_MSGS.idle;
